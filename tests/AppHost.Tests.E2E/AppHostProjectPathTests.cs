@@ -31,7 +31,7 @@ public class AppHostProjectPathTests
 			"src", projectName, $"{projectName}.csproj"));
 
 		// Act
-		IDistributedApplicationTestingBuilder builder =
+		await using IDistributedApplicationTestingBuilder builder =
 			await DistributedApplicationTestingBuilder.CreateAsync<Projects.AppHost>(cancellationToken);
 		IResource resource = builder.Resources.Single(r => r.Name == resourceName);
 
