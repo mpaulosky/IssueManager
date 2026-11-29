@@ -103,5 +103,28 @@ public class AppHostTests(DistributedApplicationFixture fixture)
 		// Assert
 		resources.Should().Contain(r => r.Name == Website, "Web application should be registered");
 	}
-}
 
+	/// <summary>
+	/// Verifies that the API and web resources start the Api and Web projects. AppHost names them by path
+	/// (AddDotnetProject), which the compiler doesn't check as it did Projects.Api and Projects.Web.
+	/// </summary>
+	[Theory]
+	[InlineData(ApiService, "Api")]
+	[InlineData(Website, "Web")]
+	public void AppHost_ProjectResource_StartsItsProject(string resourceName, string projectName)
+	{
+		// Arrange
+		if (!fixture.IsAvailable)
+			throw SkipException.ForSkip(fixture.UnavailableReason ?? "Aspire host unavailable");
+		string expectedProject = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..",
+			"src", projectName, $"{projectName}.csproj"));
+
+		// Act
+		IResource resource = fixture.Builder.Resources.Single(r => r.Name == resourceName);
+
+		// Assert
+		resource.Should().BeOfType<DotnetProjectResource>();
+		File.Exists(expectedProject).Should().BeTrue();
+		Path.GetFullPath(resource.Annotations.OfType<IProjectMetadata>().Single().ProjectPath).Should().Be(expectedProject);
+	}
+}

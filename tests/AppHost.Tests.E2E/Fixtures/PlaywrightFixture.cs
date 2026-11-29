@@ -7,8 +7,6 @@
 // Project Name :  AppHost.Tests.E2E
 // =============================================
 
-using Aspire.Hosting.Dotnet;
-
 using Testcontainers.MongoDb;
 
 namespace AppHost.Tests.E2E.Fixtures;
