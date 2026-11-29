@@ -155,11 +155,11 @@ public sealed class PlaywrightFixture : IAsyncLifetime
 
 		const string fakeDomain = "issuemanager-e2e.invalid";
 
-		builder.CreateResourceBuilder<ProjectResource>(Website)
+		builder.CreateResourceBuilder<DotnetProjectResource>(Website)
 			.WithEnvironment("Auth0__Domain", fakeDomain)
 			.WithEnvironment("Auth0__ClientId", "e2e-fake-client-id");
 
-		builder.CreateResourceBuilder<ProjectResource>(ApiService)
+		builder.CreateResourceBuilder<DotnetProjectResource>(ApiService)
 			.WithEnvironment("Auth0__Domain", fakeDomain)
 			.WithEnvironment("Auth0__Audience", "https://issuemanager-e2e.invalid/api");
 	}

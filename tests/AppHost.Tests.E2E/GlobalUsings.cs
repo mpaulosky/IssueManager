@@ -14,6 +14,7 @@ global using AppHost.Tests.E2E.Helpers;
 
 global using Aspire.Hosting;
 global using Aspire.Hosting.ApplicationModel;
+global using Aspire.Hosting.Dotnet;
 global using Aspire.Hosting.Testing;
 
 global using FluentAssertions;
