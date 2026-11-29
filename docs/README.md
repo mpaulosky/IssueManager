@@ -21,7 +21,9 @@ IssueManager demonstrates vertical slice architecture, CQRS, and MongoDB integra
 
 ## Quick Start
 
-1. **Prerequisites:** .NET 10 SDK, Docker (for MongoDB)
+1. **Prerequisites:** .NET 10 SDK, Docker (for MongoDB), and the [Aspire CLI](https://aspire.dev/get-started/install-cli/)
+   or the .NET SDK's folder (which holds `dnx`) on `PATH`: building the AppHost needs the CLI's bundle, sets it up with
+   `dnx aspire.cli` when there's no `aspire`, and fails with ASPIRE009 without either.
 2. **Clone & Restore:**
 
    ```bash

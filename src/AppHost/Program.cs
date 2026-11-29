@@ -21,12 +21,13 @@ var redisCache = builder.AddRedisServices();
 //var mongoDb = builder.AddMongoDbServices();
 
 var api = builder
-		.AddProject<Projects.Api>(ApiService)
+		.AddDotnetProject(ApiService, "../Api/Api.csproj")
 		.WithExternalHttpEndpoints()
 		.WithReference(database); // Atlas URI connection string;
 
-// Web project with health check and resource dependencies
-builder.AddProject<Projects.Web>(Website)
+// Web project with health check and resource dependencies. Both paths are relative to this project's folder: keep
+// them in step with AppHost.csproj's ProjectReferences, which build Api and Web before the AppHost.
+builder.AddDotnetProject(Website, "../Web/Web.csproj")
 		.WithExternalHttpEndpoints()
 		.WithHttpHealthCheck("/health")
 		.WithReference(redisCache).WaitFor(redisCache)
